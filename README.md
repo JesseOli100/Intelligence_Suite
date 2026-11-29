@@ -69,7 +69,7 @@ This allows operations teams to identify patterns, compare recurring issues, and
 
 Demonstrates how operational teams could use guided investigation tools to examine recurring data problems and obtain relevant explanations and suggested database queries.
 
-For example, an analyst investigating missing execution timestamps or duplicate order identifiers can receive guidance on what to examine and how to approach the investigation.
+For example, an analyst investigating missing execution timestamps or duplicate order identifiers can receive guidance on what to examine and how to approach the investigation. It can even give the suggested SQL syntax an analyst should use to search the database!
 
 **Business value:** Creates opportunities to accelerate investigations, improve analyst consistency, and reduce the time spent determining where to begin.
 
