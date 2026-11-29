@@ -43,6 +43,8 @@ Users can quickly assess overall processing activity, identify areas requiring a
 
 ### 2. Exception Investigation and Resolution
 
+![Project Screenshot](images/exception.png)
+
 Organizes identified issues into a searchable exception queue.
 
 Each exception can be traced to its underlying record, with an explanation of the issue and a recommended course of action.
@@ -53,6 +55,8 @@ This creates a more structured approach to investigating problems rather than re
 
 ### 3. Client Portfolio Monitoring
 
+![Project Screenshot](images/client_portfolio.png)
+
 Provides a consolidated view of data quality across multiple client accounts.
 
 This allows operations teams to identify patterns, compare recurring issues, and determine whether certain clients or submission sources require additional attention.
@@ -60,6 +64,8 @@ This allows operations teams to identify patterns, compare recurring issues, and
 **Business value:** Helps distinguish isolated transaction-level issues from broader client or process-related problems.
 
 ### 4. Investigation Assistance
+
+![Project Screenshot](images/ai_investiagetion.png)
 
 Demonstrates how operational teams could use guided investigation tools to examine recurring data problems and obtain relevant explanations and suggested database queries.
 
