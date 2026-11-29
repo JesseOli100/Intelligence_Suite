@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClientOps Intelligence | S3 Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S<span>3</span></div><div><div class="brand-name">CLIENT<span>OPS</span></div><div class="brand-sub">INTELLIGENCE SUITE</div></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview <span class="nav-dot"></span></button>
+    <button class="nav-item" data-view="exceptions"><span class="nav-icon">⌁</span> Exception queue <span class="nav-count" id="navExceptions">—</span></button>
+    <button class="nav-item" data-view="clients"><span class="nav-icon">◉</span> Client portfolio</button>
+    <button class="nav-item" data-view="assistant"><span class="nav-icon">✳</span> AI investigation <span class="beta">BETA</span></button>
+    <div class="sidebar-bottom">
+      <div class="environment"><span class="pulse"></span><div><b>DEMO ENVIRONMENT</b><small>Synthetic data · isolated</small></div></div>
+      <div class="user-row"><div class="avatar">JO</div><div><b>Operations Analyst</b><small>Client Services</small></div><span class="more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Client Operations <span>/</span> <b id="crumbPage">Overview</b></div>
+      <div class="top-actions"><div class="live-indicator"><i></i> SYSTEM OPERATIONAL</div><button class="icon-btn" title="Reload synthetic CSV" id="reloadBtn">↻</button><div class="top-avatar">JO</div></div>
+    </header>
+    <section class="page">
+      <div class="hero-row">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THURSDAY, NOVEMBER 27, 2026 <span class="eyebrow-tag">SIMULATED SESSION</span></div>
+          <h1 id="pageTitle">Good evening. <em>Let's get ahead of the noise.</em></h1>
+          <p class="subhead" id="pageSub">A live operational picture of client data health, exceptions, and remediation.</p></div>
+        <div class="hero-actions"><button class="btn btn-quiet" id="resetBtn">↺ Reset demo</button><a class="btn btn-primary" href="/api/export">↓ Export register</a></div>
+      </div>
+
+      <section class="view active" id="view-overview">
+        <div class="client-strip"><div class="client-context"><div class="client-symbol">A</div><div><small>SELECTED CLIENT</small><b id="selectedClientName">All client accounts</b></div></div><div class="strip-divider"></div><div class="file-context"><span class="file-icon">▤</span><div><small>INGESTION SOURCE</small><b>apex_dropcopy_2026-11-27.csv</b></div></div><div class="strip-spacer"></div><div class="ingest-state"><span class="state-check">✓</span><div><b>Ingestion complete</b><small>Last processed 09:42:18 UTC</small></div></div></div>
+
+        <div class="section-heading"><div><div class="section-kicker">THE PULSE</div><h2>Operational health</h2></div><div class="period-select">● Current file <span>⌄</span></div></div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="metric-top"><span>RECORDS PROCESSED</span><span class="metric-glyph">▤</span></div><div class="metric-value" id="totalRecords">—</div><div class="metric-foot"><span class="metric-neutral">100% ingested</span><span>across 3 clients</span></div></div>
+          <div class="metric-card"><div class="metric-top"><span>DATA QUALITY SCORE</span><span class="metric-glyph green">✳</span></div><div class="metric-value" id="qualityScore">—<small>%</small></div><div class="metric-foot"><span class="metric-good">↑ Validated</span><span>record-level pass rate</span></div><div class="metric-rail"><i id="qualityBar"></i></div></div>
+          <div class="metric-card accent-card"><div class="metric-top"><span>OPEN EXCEPTIONS</span><span class="metric-glyph amber">⌁</span></div><div class="metric-value" id="exceptionCount">—</div><div class="metric-foot"><span class="metric-alert">Needs attention</span><span id="exceptionRows">— impacted rows</span></div></div>
+          <div class="metric-card"><div class="metric-top"><span>CRITICAL ITEMS</span><span class="metric-glyph red">⚑</span></div><div class="metric-value" id="criticalCount">—</div><div class="metric-foot"><span class="metric-critical">Priority 1</span><span>triage immediately</span></div></div>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel exception-panel">
+            <div class="panel-head"><div><div class="section-kicker">ATTENTION REQUIRED</div><h3>Exception landscape</h3><p>Issues detected in the latest client submission</p></div><button class="text-link" data-go="exceptions">View all exceptions ↗</button></div>
+            <div class="issue-list" id="issueList"></div>
+          </div>
+          <div class="panel focus-panel">
+            <div class="panel-head"><div><div class="section-kicker">RECOMMENDED NEXT STEP</div><h3>Priority focus</h3></div><span class="spark-icon">✳</span></div>
+            <div class="focus-score"><div class="focus-ring"><div><b id="focusCount">—</b><small>CRITICAL</small></div></div><div><b>Stabilize the data feed</b><p>Timestamp integrity is the highest-impact blocker for downstream sequencing.</p></div></div>
+            <div class="focus-divider"></div>
+            <div class="focus-recommendation"><span class="rec-number">01</span><div><b>Inspect source field mapping</b><p>Compare <code>ExecTime</code> against the target timestamp field.</p></div><span class="rec-arrow">↗</span></div>
+            <button class="btn btn-outline full" data-go="assistant">Investigate with AI <span>✳</span></button>
+          </div>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-head"><div><div class="section-kicker">RECENT ACTIVITY</div><h3>Latest records</h3><p>Sample of processed trading records</p></div><button class="text-link" data-go="exceptions">Open exception queue ↗</button></div>
+          <div class="table-wrap"><table><thead><tr><th>RECORD ID</th><th>CLIENT</th><th>SECURITY</th><th>EXECUTION TIME</th><th>VALIDATION</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-exceptions">
+        <div class="section-heading"><div><div class="section-kicker">INVESTIGATE & RESOLVE</div><h2>Exception queue</h2><p class="subhead">Every exception is traceable to a record, a reason, and a recommended action.</p></div><div class="queue-summary" id="queueSummary">— open items</div></div>
+        <div class="filter-bar"><div class="search-box">⌕ <input id="searchInput" placeholder="Search record, client, symbol..."></div><select id="severityFilter"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option></select><select id="statusFilter"><option value="open">Open exceptions</option><option value="all">All records</option><option value="resolved">Resolved</option></select></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>RECORD / CLIENT</th><th>EXCEPTION</th><th>SEVERITY</th><th>FIELD</th><th>STATUS</th><th></th></tr></thead><tbody id="exceptionRowsTable"></tbody></table></div><div class="table-footer"><span id="resultCount">—</span><span>Showing synthetic records · deterministic validation</span></div></div>
+      </section>
+
+      <section class="view" id="view-clients">
+        <div class="section-heading"><div><div class="section-kicker">RELATIONSHIP OVERVIEW</div><h2>Client portfolio</h2><p class="subhead">A consolidated view of data health across supported accounts.</p></div><span class="period-select">3 active accounts</span></div>
+        <div class="client-grid" id="clientGrid"></div>
+        <div class="panel onboarding-panel"><div class="onboard-art">↗</div><div><div class="section-kicker">ONBOARDING WORKSPACE</div><h3>Make the next client easier to support.</h3><p>Use the same mapping and validation framework to simulate a new client configuration, establish expected fields, and create an operational readiness checklist.</p></div><div class="onboard-steps"><span>01 &nbsp; Map fields</span><span>02 &nbsp; Validate sample</span><span>03 &nbsp; Confirm readiness</span></div></div>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="section-heading"><div><div class="section-kicker">AI-ASSISTED OPERATIONS</div><h2>Investigation workspace</h2><p class="subhead">Ask a question about the synthetic file. Get a grounded explanation and a query to investigate further.</p></div><span class="ai-status"><i></i> RULE-BACKED DEMO</span></div>
+        <div class="assistant-layout">
+          <div class="panel chat-panel"><div class="chat-head"><div class="ai-orb">✳</div><div><b>Ops Intelligence</b><small>Client data investigation copilot</small></div><span class="secure-label">⌑ SYNTHETIC DATA ONLY</span></div>
+            <div class="chat-messages" id="chatMessages"><div class="message assistant"><div class="message-avatar">✳</div><div><div class="message-label">OPS INTELLIGENCE <span>JUST NOW</span></div><div class="bubble">I'm looking at the current synthetic trading file. I can help triage timestamp defects, duplicate orders, venue mappings, or prepare a client health summary. What would you like to investigate?</div></div></div></div>
+            <div class="suggestions"><button data-prompt="Investigate the timestamp exceptions">⌁ Timestamp defects</button><button data-prompt="Find duplicate order identifiers">⧉ Duplicate orders</button><button data-prompt="Show me the venue mapping issues">⌖ Venue mapping</button><button data-prompt="Summarize client health">◉ Client health</button></div>
+            <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ask about an exception, client, or data pattern..." autocomplete="off"><button type="submit">↑</button></form><div class="chat-disclaimer">AI responses are illustrative, based on deterministic demo rules. Validate all recommendations before production use.</div>
+          </div>
+          <div class="panel query-panel"><div class="panel-head"><div><div class="section-kicker">INVESTIGATION OUTPUT</div><h3>Generated query</h3><p>Suggested SQL for analyst review</p></div><span class="sql-badge">SQL</span></div><pre id="sqlOutput">-- Your investigation query will appear here
+SELECT record_id, client, execution_timestamp
+FROM synthetic_trades
+WHERE execution_timestamp IS NULL;</pre><button class="btn btn-outline full" id="copySql">▣ Copy query</button><div class="query-note"><span>ⓘ</span><p>Query is illustrative. The prototype uses a local CSV and does not execute SQL against a database.</p></div></div>
+        </div>
+      </section>
+    </section>
+    <footer><span>CLIENTOPS INTELLIGENCE <b>·</b> INDEPENDENT CONCEPT PROTOTYPE</span><span>DATASET: SYNTHETIC <b>·</b> BUILD 0.9.4</span></footer>
+  </main>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="detail-drawer" id="detailDrawer"><div class="drawer-top"><div><div class="section-kicker">RECORD INSPECTION</div><h3 id="drawerTitle">Record details</h3></div><button class="close-btn" id="closeDrawer">×</button></div><div id="drawerContent"></div></aside>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
