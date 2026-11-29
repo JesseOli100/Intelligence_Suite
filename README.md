@@ -33,6 +33,8 @@ ClientOps Intelligence brings several operational functions together into one ce
 
 ### 1. Operational Overview
 
+![Project Screenshot](images/overview.png)
+
 Provides management with a consolidated view of incoming data quality and outstanding operational issues.
 
 Users can quickly assess overall processing activity, identify areas requiring attention, and understand where exceptions are concentrated.
