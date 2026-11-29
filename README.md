@@ -65,7 +65,7 @@ This allows operations teams to identify patterns, compare recurring issues, and
 
 ### 4. Investigation Assistance
 
-![Project Screenshot](images/ai_investiagetion.png)
+![Project Screenshot](images/ai_investigation.png)
 
 Demonstrates how operational teams could use guided investigation tools to examine recurring data problems and obtain relevant explanations and suggested database queries.
 
